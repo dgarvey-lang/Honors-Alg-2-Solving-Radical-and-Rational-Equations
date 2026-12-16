@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Radical equations lesson</title>
-<meta name="claude:search" content="An interactive Algebra 2 lesson on solving radical equations and equations with rational exponents. Students step through worked examples one step at a time, type their own answers to get instant feedback, and practice with new problems. Includes a pop-out whiteboard for drawing and a scientific calculator that handles fractional exponents and cube roots. Like an interactive slideshow or digital worksheet.">
+<meta name="claude:search" content="An interactive Algebra 2 lesson on solving radical equations and equations with rational exponents. Students step through worked examples one step at a time, type their own answers with a math keypad for radicals, exponents and plus-or-minus to get instant feedback, and practice with new problems. Includes a pop-out whiteboard for drawing and a scientific calculator that handles fractional exponents and cube roots. Like an interactive slideshow or digital worksheet.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
@@ -94,6 +94,11 @@ header b{font:700 18px var(--hf);flex:1;white-space:nowrap;overflow:hidden;text-
 .btn{min-height:44px;padding:0 18px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:700}
 .btn.pri{background:var(--brand);border-color:var(--brand);color:#fff}
 .btn.pri:disabled{opacity:.45;cursor:default}
+.mk{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.mk button{min-width:44px;min-height:44px;padding:0 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--tint);color:var(--b2);font-size:18px;font-weight:700}
+.mk button.w{font-size:15px}
+.mk button:active{background:var(--brand);color:#fff}
+.mkhelp{flex-basis:100%;margin:0;font-size:13px;color:var(--mute)}
 .fb{margin:8px 0 0;min-height:0;font-size:16px;border-radius:10px}
 .fb:not(:empty){padding:10px 12px}
 .fb.ok{background:var(--okbg);color:var(--ok);font-weight:700}
@@ -235,7 +240,7 @@ footer{padding-block:28px;color:var(--mute);font-size:15px;text-align:center}
 <section class="band" id="practice">
   <div class="wrap">
     <div class="sec-h" style="margin-bottom:16px">
-      <div><h2>Practice</h2><p>New problems, both kinds mixed. Enter two answers with a comma (like <b>5, -11</b>), a fraction like <b>7/2</b>, or type <b>no solution</b>.</p></div>
+      <div><h2>Practice</h2><p>New problems, both kinds mixed. Enter two answers with a comma (like <b>5, -11</b>), a fraction like <b>7/2</b>, or type <b>no solution</b>. Tap an answer box to bring up math keys for radicals, exponents and ±.</p></div>
     </div>
     <div class="score"><b id="scoreTxt">0 of 12 solved</b><div class="bar"><i id="scoreBar"></i></div></div>
     <div class="pgrid" id="pGrid"></div>
@@ -374,7 +379,9 @@ const KEY={};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-function tryForm(id,ph){return `<form class="try" data-k="${id}"><label for="in-${id}">Your answer</label><div class="row"><input id="in-${id}" autocomplete="off" placeholder="${ph}"><button class="btn pri">Check</button></div><p class="fb" aria-live="polite"></p></form>`}
+const MKEYS=[['√','√(','Square root'],['∛','∛(','Cube root'],['xⁿ','^(','Exponent'],['x²','^2','Squared'],['(','(',''],[')',')',''],['a/b','/','Fraction'],['−','-','Negative'],['±','±','Plus or minus'],[',',', ','Next answer'],['no solution','no solution','No solution'],['⌫','','Backspace']];
+const MK=`<div class="mk" hidden>${MKEYS.map(([t,v,l])=>`<button type="button" class="${t.length>3?'w':''}" data-v="${v}"${l?` aria-label="${l}"`:''}>${t}</button>`).join('')}<p class="mkhelp">Use parentheses for fraction powers, like 27^(2/3).</p></div>`;
+function tryForm(id,ph){return `<form class="try" data-k="${id}"><label for="in-${id}">Your answer</label><div class="row"><input id="in-${id}" autocomplete="off" placeholder="${ph}"><button class="btn pri">Check</button></div>${MK}<p class="fb" aria-live="polite"></p></form>`}
 
 function exHTML(e,i,p){const id=p+i;KEY[id]=e;
  return `<article class="ex" id="ex-${id}" data-p="${p}" ${i?'hidden':''}>
@@ -406,11 +413,14 @@ function updCount(ex){const li=[...ex.querySelectorAll('.steps li')];const n=li.
 const tol=(a,b)=>Math.abs(a-b)<1e-6;
 function parseAns(s){s=s.toLowerCase().replace(/[−–]/g,'-').replace(/\+\s*\/?\s*-/g,'±');
  if(/no\s*sol|none|∅|no real|empty/.test(s))return[];
- s=s.replace(/±\s*(\d*\.?\d+(?:\s*\/\s*\d*\.?\d+)?)/g,'$1, -$1');
- const m=s.match(/-?\d*\.?\d+(?:\s*\/\s*-?\d*\.?\d+)?/g);if(!m)return null;
- return m.map(t=>{const [a,b]=t.split('/');return b!==undefined?+a/+b:+a}).filter(v=>isFinite(v));}
+ const parts=s.replace(/x\s*=/g,'').split(/,|;|\bor\b|\band\b/).map(t=>t.trim()).filter(Boolean);
+ if(!parts.length)return null;const out=[];
+ for(const p of parts){const vs=p.includes('±')?[p.replace('±','+'),p.replace('±','-')]:[p];
+  for(const q of vs){let v;try{v=evaluate(q)}catch(_){return null}
+   if(!isFinite(v))return null;out.push(v)}}
+ return out}
 function grade(str,e){const g=parseAns(str);
- if(g===null)return['Type a number like 14, a fraction like 7/2, two answers like 5, -11, or "no solution".','warn'];
+ if(g===null)return['Check how the answer is typed. Try 14, 7/2, √16, 27^(2/3), two answers like 5, -11, or "no solution".','warn'];
  const has=v=>g.some(x=>tol(x,v));
  const bad=e.ext.filter(has);
  if(bad.length)return[`Check x = ${bad[0]} in the original equation. It doesn't work, so it's extraneous.`,'bad'];
@@ -445,6 +455,16 @@ document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b
  if(pc){if(b.matches('.hint')){const h=pc.querySelector('.hintx');h.hidden=!h.hidden}
   else if(b.matches('.sol')){const s=pc.querySelector('.solx');s.hidden=!s.hidden;b.textContent=s.hidden?'Solution':'Hide solution'}
   else if(b.matches('.board'))openWB(pc.querySelector('.prob'))}});
+
+/* ---------- answer keypad ---------- */
+document.addEventListener('focusin',e=>{const f=e.target.closest&&e.target.closest('form.try');if(f&&e.target.matches('input'))f.querySelector('.mk').hidden=false});
+document.addEventListener('pointerdown',e=>{if(e.target.closest('.mk button'))e.preventDefault()});
+document.addEventListener('click',e=>{const b=e.target.closest('.mk button');if(!b)return;const inp=b.closest('form').querySelector('input');
+ const a=inp.selectionStart??inp.value.length,z=inp.selectionEnd??a,v=b.dataset.v;
+ if(!v){if(a!==z){inp.value=inp.value.slice(0,a)+inp.value.slice(z);inp.setSelectionRange(a,a)}else if(a>0){inp.value=inp.value.slice(0,a-1)+inp.value.slice(a);inp.setSelectionRange(a-1,a-1)}}
+ else if(v==='no solution'){inp.value='no solution';inp.setSelectionRange(11,11)}
+ else{inp.value=inp.value.slice(0,a)+v+inp.value.slice(z);const q=a+v.length;inp.setSelectionRange(q,q)}
+ inp.focus({preventScroll:true})});
 
 /* ---------- whiteboard ---------- */
 const wb=$('#wb'),cv=$('#wbCv'),ctx=cv.getContext('2d'),area=$('#wbArea');

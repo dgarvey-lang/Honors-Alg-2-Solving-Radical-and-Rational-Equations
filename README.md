@@ -4,6 +4,7 @@ Interactive lesson on solving radical equations and equations with rational expo
 
 - 8 worked radical-equation examples and 6 rational-exponent examples, revealed step by step
 - Answer checking that flags extraneous and missing solutions
+- Math keypad under each answer box for radicals, exponents, fractions and ±
 - 12 practice problems with hints and solutions
 - Built-in whiteboard and calculator
 
