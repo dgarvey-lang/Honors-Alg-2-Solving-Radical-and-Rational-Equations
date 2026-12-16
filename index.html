@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Radical equations lesson</title>
+<meta name="claude:search" content="An interactive Algebra 2 lesson on solving radical equations and equations with rational exponents. Students step through worked examples one step at a time, type their own answers to get instant feedback, and practice with new problems. Includes a pop-out whiteboard for drawing and a scientific calculator that handles fractional exponents and cube roots. Like an interactive slideshow or digital worksheet.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f8fc,#0e1226);--grid:light-dark(#e8ebf6,#161b35);
+--card:light-dark(#fff,#171c36);--ink:light-dark(#151933,#eceffd);--mute:light-dark(#555c7a,#a9afcc);
+--line:light-dark(#dde1ef,#2c3359);--brand:#2343c4;--deep:#162c8f;--b2:light-dark(#2343c4,#9aabff);
+--acc:light-dark(#e1392f,#ff7d73);--hl:#ffe15c;--tint:light-dark(#eef1fb,#131834);
+--ok:light-dark(#11764a,#62d9a0);--okbg:light-dark(#e2f5eb,#12342a);
+--bad:light-dark(#bf2f27,#ff8c82);--badbg:light-dark(#fdeae8,#3a1a1d);
+--warn:light-dark(#7a5a00,#ffd66b);--warnbg:light-dark(#fff4d1,#372d10);
+--hf:'Outfit',system-ui,sans-serif;--bf:'Atkinson Hyperlegible Next','Atkinson Hyperlegible',system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+html,body{margin:0}
+body{background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;color:var(--ink);font:17px/1.55 var(--bf);overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--deep);z-index:31}
+h1,h2,h3{font-family:var(--hf);line-height:1.08;margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--hl);outline-offset:2px}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+mjx-container{max-width:100%}
+mjx-container svg{overflow:visible}
+
+/* header */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:var(--deep);color:#fff;display:flex;align-items:center;gap:12px;padding:8px max(5vw,16px,env(safe-area-inset-right,0px)) 8px max(5vw,16px,env(safe-area-inset-left,0px))}
+header b{font:700 18px var(--hf);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tool{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:#fff;color:var(--deep);font-weight:700}
+.tool svg{width:20px;height:20px;flex:none}
+.tool[aria-pressed=true]{background:var(--hl)}
+@media(max-width:520px){.tool span{display:none}.tool{padding:0 12px}}
+
+/* hero */
+.hero{background:var(--brand);color:#fff;background-image:none}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(34px,5vw,54px);letter-spacing:-.01em}
+.hero p.lead{font-size:19px;max-width:34em;margin:18px 0 26px;color:#dfe5ff}
+.jump{display:flex;flex-wrap:wrap;gap:10px}
+.jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;text-decoration:none;font-weight:700;border:1.5px solid rgba(255,255,255,.35)}
+.jump a:first-child{background:var(--hl);color:#1a1d33;border-color:var(--hl)}
+.lad{background:var(--deep);border-radius:22px;padding:clamp(20px,3vw,34px);box-shadow:0 24px 0 -12px rgba(0,0,0,.18)}
+.lad .ln{font-size:clamp(22px,2.6vw,30px);text-align:center;padding:4px 0}
+.lad .ln.hl{display:block;width:max-content;margin:2px auto;padding:2px 18px;border-radius:12px;background:var(--hl);color:#1a1d33}
+.lad .op{display:flex;align-items:center;justify-content:center;gap:10px;font-size:15px;color:#c8d1ff;padding:4px 0}
+.lad .op::before{content:"";width:2px;height:22px;background:#6f85ec;border-radius:2px}
+.lad .op span{padding:3px 12px;border-radius:999px;background:rgba(255,255,255,.1)}
+.lad .op.ck span{background:#1e8a59;color:#fff}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* sections */
+.sec-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start;margin-bottom:28px}
+.sec-h h2{font-size:clamp(30px,4vw,44px);color:var(--b2)}
+.sec-h p{margin:12px 0 0;max-width:36em}
+.rule{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.rule h3{font-size:19px;margin-bottom:8px}
+.rule ol{margin:0;padding-left:1.3em}.rule li{margin:4px 0}
+.rule .why{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:var(--warnbg);color:var(--ink);font-size:16px}
+.rule .why b{color:var(--warn)}
+@media(max-width:820px){.sec-h{grid-template-columns:minmax(0,1fr)}}
+.tinted{background-color:var(--tint)}
+
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.pills button{min-width:48px;min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:700;display:inline-flex;align-items:center;gap:8px}
+.pills button small{font-weight:400;color:var(--mute);font-size:14px}
+.pills button[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+.pills button[aria-pressed=true] small{color:#dfe5ff}
+.pills button.done::after{content:"✓";color:var(--ok);font-weight:800}
+.pills button[aria-pressed=true].done::after{color:var(--hl)}
+@media(max-width:700px){.pills button small{display:none}}
+
+.ex{background:var(--card);border:1px solid var(--line);border-radius:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);overflow:hidden}
+.exl{padding:clamp(20px,3vw,32px);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:18px}
+.exr{padding:clamp(20px,3vw,32px);background:linear-gradient(var(--card),var(--card)) padding-box}
+@media(max-width:820px){.ex{grid-template-columns:minmax(0,1fr)}.exl{border-right:0;border-bottom:1px solid var(--line)}}
+.tag{margin:0;font-weight:700;color:var(--acc);font-size:15px}
+.prob{font-size:clamp(26px,3.4vw,36px);overflow-x:auto;padding-block:6px}
+.try label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+.row{display:flex;gap:8px}
+.row input{flex:1;min-height:48px;font-size:17px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg)}
+.row input:focus{border-color:var(--brand)}
+.btn{min-height:44px;padding:0 18px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:700}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.pri:disabled{opacity:.45;cursor:default}
+.fb{margin:8px 0 0;min-height:0;font-size:16px;border-radius:10px}
+.fb:not(:empty){padding:10px 12px}
+.fb.ok{background:var(--okbg);color:var(--ok);font-weight:700}
+.fb.bad{background:var(--badbg);color:var(--bad)}
+.fb.warn{background:var(--warnbg);color:var(--warn)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.count{margin:0 0 12px;font-weight:700;color:var(--mute);font-size:15px}
+.empty{color:var(--mute);border:2px dashed var(--line);border-radius:16px;padding:22px;text-align:center;margin:0}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:10px 0 12px 44px;border-bottom:1px solid var(--line);animation:in .3s ease}
+.steps li::before{content:counter(s);position:absolute;left:0;top:12px;width:30px;height:30px;border-radius:50%;background:var(--tint);color:var(--b2);font:700 15px/30px var(--hf);text-align:center}
+.steps .m{font-size:22px;overflow-x:auto;padding-block:2px}
+.steps p{margin:4px 0 0;color:var(--mute);font-size:16px}
+.steps li.ck::before{content:"✓";background:var(--okbg);color:var(--ok)}
+.steps li.x::before{content:"✗";background:var(--badbg);color:var(--bad)}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.res{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--hl);color:#1a1d33;font-size:20px;font-weight:700;animation:in .3s ease}
+.res span{display:block;font-size:15px;font-weight:400;margin-top:4px}
+
+/* practice */
+.score{display:flex;align-items:center;gap:14px;margin:0 0 20px;flex-wrap:wrap}
+.bar{flex:1;min-width:160px;max-width:420px;height:14px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .4s}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.pc.solved{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}
+.ph{display:flex;gap:12px;align-items:center}
+.ph .n{flex:none;width:34px;height:34px;border-radius:10px;background:var(--tint);color:var(--b2);font:700 16px/34px var(--hf);text-align:center}
+.pc.solved .n{background:var(--ok);color:#fff}
+.ph .prob{font-size:22px}
+.pc .ctl{margin-top:0}
+.pc .btn{min-height:40px;padding:0 14px;font-size:15px}
+.hintx,.solx{margin:0;padding:12px 14px;border-radius:12px;background:var(--tint);font-size:16px}
+.solx div{padding:2px 0;font-size:18px;overflow-x:auto}
+footer{padding-block:28px;color:var(--mute);font-size:15px;text-align:center}
+
+/* whiteboard */
+#wb{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;background:#fff;color:#1a1d33}
+#wb.grid{background-color:#fff;background-image:linear-gradient(#e4e8f4 1px,transparent 1px),linear-gradient(90deg,#e4e8f4 1px,transparent 1px);background-size:32px 32px}
+#wb.clear{background:rgba(255,255,255,.04)}
+.wbbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) 8px max(12px,env(safe-area-inset-left,0px));background:var(--deep);color:#fff}
+.wbbar .grp{display:flex;gap:6px;align-items:center;padding-right:8px;border-right:1px solid rgba(255,255,255,.2)}
+.wbbar .grp:last-of-type{border-right:0}
+.sw{width:36px;height:36px;border-radius:50%;border:3px solid transparent;box-shadow:0 0 0 2px rgba(255,255,255,.6) inset}
+.sw[aria-pressed=true]{border-color:var(--hl)}
+.wb-b{min-height:40px;min-width:40px;padding:0 12px;border-radius:10px;border:0;background:rgba(255,255,255,.12);color:#fff;font-weight:700;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.wb-b[aria-pressed=true]{background:var(--hl);color:#1a1d33}
+.wb-b.done{background:#fff;color:var(--deep);margin-left:auto}
+.dot{display:block;border-radius:50%;background:currentColor}
+#wbArea{position:relative;flex:1;touch-action:none}
+#wbCv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+#wbProb{position:absolute;left:max(16px,env(safe-area-inset-left,0px));top:12px;font-size:clamp(22px,3vw,34px);padding:8px 16px;border-radius:12px;background:#fff6c8;color:#1a1d33;pointer-events:none;max-width:calc(100% - 32px);overflow:hidden}
+
+/* calculator */
+#calc{position:fixed;z-index:60;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));width:min(340px,calc(100vw - 32px));background:#1b2147;color:#fff;border-radius:20px;box-shadow:0 18px 50px rgba(10,15,40,.4);overflow:hidden}
+.chead{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 16px;background:#141a3c;cursor:grab;touch-action:none;user-select:none}
+.chead b{flex:1;font:700 16px var(--hf)}
+.chead button{width:40px;height:40px;border-radius:10px;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:20px}
+.cscr{padding:12px 16px 8px;text-align:right}
+.cscr .prev{min-height:20px;font-size:14px;color:#9aa6d8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#cIn{width:100%;border:0;background:transparent;color:#fff;font-size:24px;text-align:right;padding:4px 0;outline:none}
+#cOut{min-height:34px;font:700 28px var(--hf);color:var(--hl);overflow-wrap:anywhere}
+#cOut small{display:block;font:400 15px var(--bf);color:#c8d1ff}
+.keys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:8px 12px 12px}
+.keys button{min-height:48px;border-radius:12px;border:0;background:#2c3466;color:#fff;font-size:19px;font-weight:600}
+.keys button.op{background:#3a4688}
+.keys button.fn{background:#252c58;font-size:17px}
+.keys button.eq{background:var(--hl);color:#1a1d33;font-weight:800}
+.keys button.clr{background:#c9463d}
+.keys button:active{filter:brightness(1.2)}
+.ctip{margin:0;padding:0 16px 12px;font-size:13px;color:#9aa6d8}
+</style>
+</head>
+<body>
+
+<header>
+  <b>Radical equations</b>
+  <button class="tool" id="wbBtn" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg><span>Whiteboard</span></button>
+  <button class="tool" id="calcBtn" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 7h7M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01M8.5 15h.01M12 15h.01M15.5 15h.01M8.5 18.5h.01M12 18.5h.01M15.5 18.5h.01"/></svg><span>Calculator</span></button>
+</header>
+
+<section class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>Solving radical and rational exponent equations</h1>
+      <p class="lead">Get the radical alone, raise both sides to a power to undo it, solve, and check every answer in the original equation.</p>
+      <div class="jump"><a href="#radicals">Radical equations</a><a href="#rational">Rational exponents</a><a href="#practice">Practice</a></div>
+    </div>
+    <div class="lad" aria-label="Worked example of the method">
+      <div class="ln">\(3+\sqrt{x-1}=12\)</div>
+      <div class="op"><span>Isolate the radical: subtract 3</span></div>
+      <div class="ln">\(\sqrt{x-1}=9\)</div>
+      <div class="op"><span>Square both sides</span></div>
+      <div class="ln">\(x-1=81\)</div>
+      <div class="op"><span>Solve: add 1</span></div>
+      <div class="ln hl">\(x=82\)</div>
+      <div class="op ck"><span>Check: \(3+\sqrt{81}=3+9=12\ \checkmark\)</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="radicals">
+  <div class="wrap">
+    <div class="sec-h">
+      <div>
+        <h2>Radical equations</h2>
+        <p>A radical equation has the variable inside a radical, like \(\sqrt{2x-3}=5\). To undo a square root, square both sides. To undo a cube root, cube both sides.</p>
+        <p>Try each example yourself first. Type your answer, then reveal the steps one at a time.</p>
+      </div>
+      <div class="rule">
+        <h3>The steps</h3>
+        <ol><li>Isolate the radical. If there are two, isolate the more complicated one.</li><li>Square (or cube) both sides.</li><li>Solve the equation that's left.</li><li>Check every answer in the original equation.</li></ol>
+        <p class="why"><b>Why check?</b> Squaring hides signs: \(4\ne-4\), but \(4^2=(-4)^2\). An answer that makes the original equation false is called extraneous, and you throw it out.</p>
+      </div>
+    </div>
+    <div class="pills" id="kPills"></div>
+    <div id="kEx"></div>
+  </div>
+</section>
+
+<section class="band tinted" id="rational">
+  <div class="wrap">
+    <div class="sec-h">
+      <div>
+        <h2>Rational exponents in equations</h2>
+        <p>A rational exponent is a radical in disguise: \(a^{\frac{m}{n}}=\left(\sqrt[n]{a}\right)^m\). Isolate the power, then raise both sides to the reciprocal exponent \(\frac{n}{m}\). Since \(\frac{m}{n}\cdot\frac{n}{m}=1\), the exponent disappears.</p>
+      </div>
+      <div class="rule">
+        <h3>Watch for these</h3>
+        <ol><li><b>Exponent \(\frac12\) or \(\frac13\):</b> square or cube both sides.</li><li><b>Negative exponent:</b> the reciprocal is negative too. For \(-\frac12\), raise to \(-2\).</li><li><b>Even numerator</b>, like \(\frac23\) or \(\frac43\): use \(\pm\), because the power hid a sign.</li></ol>
+        <p class="why"><b>Still check.</b> \((-125)^{\frac23}=\left(\sqrt[3]{-125}\right)^2=(-5)^2=25\), so both answers can work.</p>
+      </div>
+    </div>
+    <div class="pills" id="lPills"></div>
+    <div id="lEx"></div>
+  </div>
+</section>
+
+<section class="band" id="practice">
+  <div class="wrap">
+    <div class="sec-h" style="margin-bottom:16px">
+      <div><h2>Practice</h2><p>New problems, both kinds mixed. Enter two answers with a comma (like <b>5, -11</b>), a fraction like <b>7/2</b>, or type <b>no solution</b>.</p></div>
+    </div>
+    <div class="score"><b id="scoreTxt">0 of 12 solved</b><div class="bar"><i id="scoreBar"></i></div></div>
+    <div class="pgrid" id="pGrid"></div>
+  </div>
+</section>
+<footer class="band">Worked examples from the class slides on radical equations and rational exponents.</footer>
+
+<div id="wb" hidden>
+  <div class="wbbar">
+    <div class="grp" id="wbColors"></div>
+    <div class="grp" id="wbSizes"></div>
+    <div class="grp">
+      <button class="wb-b" id="wbErase" aria-pressed="false">Eraser</button>
+      <button class="wb-b" id="wbUndo">Undo</button>
+      <button class="wb-b" id="wbClear">Clear</button>
+    </div>
+    <div class="grp" id="wbBgs"></div>
+    <button class="wb-b done" id="wbClose">Done</button>
+  </div>
+  <div id="wbArea"><canvas id="wbCv"></canvas><div id="wbProb" hidden></div></div>
+</div>
+
+<div id="calc" hidden role="dialog" aria-label="Calculator">
+  <div class="chead" id="cHead"><b>Calculator</b><button id="cClose" aria-label="Close calculator">×</button></div>
+  <div class="cscr"><div class="prev" id="cPrev"></div><input id="cIn" inputmode="none" autocomplete="off" spellcheck="false" aria-label="Expression"><div id="cOut" aria-live="polite"></div></div>
+  <div class="keys" id="cKeys"></div>
+  <p class="ctip">For fraction powers use parentheses: 25^(3/2). Negative bases work with odd roots: (-125)^(2/3) = 25.</p>
+</div>
+
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']]},svg:{fontCache:'local'},startup:{typeset:true}};
+{
+const R=String.raw;
+const K=[
+{tag:'Basic',eq:R`\sqrt{2x-3}=5`,ans:[14],ext:[],steps:[
+ [R`2x-3=25`,'The radical is already alone, so square both sides.'],
+ [R`2x=28`,'Add 3 to both sides.'],
+ [R`x=14`,'Divide both sides by 2.'],
+ [R`\sqrt{2(14)-3}=\sqrt{25}=5\ \checkmark`,'Check in the original equation. It works.','ck']],res:R`x=14`},
+{tag:'Isolate first',eq:R`3+\sqrt{x-1}=12`,ans:[82],ext:[],steps:[
+ [R`\sqrt{x-1}=9`,'Subtract 3 to get the radical alone before squaring.'],
+ [R`x-1=81`,'Square both sides.'],
+ [R`x=82`,'Add 1 to both sides.'],
+ [R`3+\sqrt{82-1}=3+\sqrt{81}=3+9=12\ \checkmark`,'Check in the original equation.','ck']],res:R`x=82`},
+{tag:'Extraneous',eq:R`\sqrt{x^2-9}=x+1`,ans:[],ext:[-5],steps:[
+ [R`x^2-9=(x+1)^2=x^2+2x+1`,R`Square both sides. Square the right side as a binomial: \((x+1)^2\) is not \(x^2+1\).`],
+ [R`-9=2x+1`,R`Subtract \(x^2\) from both sides. The \(x^2\) terms cancel.`],
+ [R`-10=2x`,'Subtract 1 from both sides.'],
+ [R`x=-5`,'Divide by 2. This is only a possible answer until it is checked.'],
+ [R`\sqrt{(-5)^2-9}=\sqrt{16}=4,\quad -5+1=-4`,R`Check: the left side is \(4\) but the right side is \(-4\), and \(4\ne-4\). So \(x=-5\) is extraneous.`,'x']],
+ res:R`\text{No solution}`,note:'x = −5 is extraneous: a square root can never equal a negative number.'},
+{tag:'Quadratic',eq:R`x=\sqrt{x}+2`,ans:[4],ext:[1],steps:[
+ [R`x-2=\sqrt{x}`,'Subtract 2 to isolate the radical.'],
+ [R`x^2-4x+4=x`,R`Square both sides: \((x-2)^2=x^2-4x+4\).`],
+ [R`x^2-5x+4=0`,'Set the quadratic equal to zero.'],
+ [R`(x-4)(x-1)=0`,'Factor.'],
+ [R`x=4\ \text{ or }\ x=1`,'Use the zero product property.'],
+ [R`4=\sqrt4+2\ \checkmark\qquad 1\ne\sqrt1+2`,R`Check both: \(x=4\) works, but \(x=1\) gives \(1\ne3\), so it is extraneous.`,'ck']],
+ res:R`x=4`,note:'x = 1 is extraneous.'},
+{tag:'Coefficient outside',eq:R`2\sqrt{x+5}=x+2`,ans:[4],ext:[-4],steps:[
+ [R`4(x+5)=x^2+4x+4`,R`Square both sides. Square the 2 too: \((2\sqrt{x+5})^2=4(x+5)\).`],
+ [R`4x+20=x^2+4x+4`,'Distribute the 4.'],
+ [R`x^2=16`,R`Subtract \(4x\) and \(4\) from both sides.`],
+ [R`x=\pm4`,'Take the square root of both sides.'],
+ [R`2\sqrt{9}=6=4+2\ \checkmark\qquad 2\sqrt{1}=2\ne-2`,R`Check both: \(x=4\) works, but \(x=-4\) gives \(2\ne-2\).`,'ck']],
+ res:R`x=4`,note:'x = −4 is extraneous.'},
+{tag:'Nested radicals',eq:R`2=\sqrt{\sqrt{2x}-6}`,ans:[50],ext:[],steps:[
+ [R`4=\sqrt{2x}-6`,'Square both sides to remove the outer radical.'],
+ [R`\sqrt{2x}=10`,'Add 6 to isolate the inner radical.'],
+ [R`2x=100`,'Square both sides again.'],
+ [R`x=50`,'Divide by 2.'],
+ [R`\sqrt{\sqrt{100}-6}=\sqrt{10-6}=\sqrt4=2\ \checkmark`,'Check in the original equation.','ck']],res:R`x=50`},
+{tag:'Two radicals',eq:R`\sqrt{x+9}-\sqrt{x}=1`,ans:[16],ext:[],steps:[
+ [R`\sqrt{x+9}=\sqrt{x}+1`,R`Isolate the more complicated radical by adding \(\sqrt x\) to both sides.`],
+ [R`x+9=x+2\sqrt{x}+1`,R`Square both sides. The right side is a binomial: \((\sqrt x+1)^2=x+2\sqrt x+1\).`],
+ [R`8=2\sqrt{x}`,R`Subtract \(x\) and \(1\) from both sides. One radical is left.`],
+ [R`\sqrt{x}=4`,'Divide by 2.'],
+ [R`x=16`,'Square both sides.'],
+ [R`\sqrt{25}-\sqrt{16}=5-4=1\ \checkmark`,'Check in the original equation.','ck']],res:R`x=16`},
+{tag:'Cube root',eq:R`3-\sqrt[3]{x+4}=7`,ans:[-68],ext:[],steps:[
+ [R`\sqrt[3]{x+4}=-4`,R`Subtract 3, then multiply both sides by \(-1\).`],
+ [R`x+4=-64`,R`Cube both sides: \((-4)^3=-64\). A cube root can be negative.`],
+ [R`x=-68`,'Subtract 4.'],
+ [R`3-\sqrt[3]{-64}=3-(-4)=7\ \checkmark`,'Check in the original equation.','ck']],res:R`x=-68`,note:'Odd roots (like cube roots) do not create extraneous answers, but checking is still a good habit.'}
+];
+const L=[
+{tag:R`Exponent ½`,eq:R`(x-2)^{\frac12}=9`,ans:[83],ext:[],steps:[
+ [R`x-2=81`,R`The power is already isolated. An exponent of \(\frac12\) is a square root, so square both sides.`],
+ [R`x=83`,'Add 2.'],
+ [R`(83-2)^{\frac12}=81^{\frac12}=9\ \checkmark`,'Check in the original equation.','ck']],res:R`x=83`},
+{tag:'Exponent ⅓',eq:R`(x+4)^{\frac13}+5=8`,ans:[23],ext:[],steps:[
+ [R`(x+4)^{\frac13}=3`,'Subtract 5 to isolate the power.'],
+ [R`x+4=27`,R`Raise both sides to the reciprocal power, 3: \(3^3=27\).`],
+ [R`x=23`,'Subtract 4.'],
+ [R`27^{\frac13}+5=3+5=8\ \checkmark`,'Check in the original equation.','ck']],res:R`x=23`},
+{tag:'Exponent 3/2',eq:R`(2x-3)^{\frac32}=8`,ans:[3.5],ext:[],steps:[
+ [R`\left[(2x-3)^{\frac32}\right]^{\frac23}=8^{\frac23}`,R`Raise both sides to the reciprocal power, \(\frac23\).`],
+ [R`2x-3=4`,R`\(8^{\frac23}=\left(\sqrt[3]{8}\right)^2=2^2=4\). The numerator 3 is odd, so no \(\pm\).`],
+ [R`2x=7`,'Add 3.'],
+ [R`x=\frac72`,'Divide by 2.'],
+ [R`\left(2\cdot\tfrac72-3\right)^{\frac32}=4^{\frac32}=\left(\sqrt4\right)^3=8\ \checkmark`,'Check in the original equation.','ck']],res:R`x=\frac72`},
+{tag:'Negative exponent',eq:R`(x-4)^{-\frac12}=\frac15`,ans:[29],ext:[],steps:[
+ [R`\left[(x-4)^{-\frac12}\right]^{-2}=\left(\frac15\right)^{-2}`,R`The reciprocal of \(-\frac12\) is \(-2\). Raise both sides to that power.`],
+ [R`x-4=25`,R`A negative exponent flips the fraction: \(\left(\frac15\right)^{-2}=5^2=25\).`],
+ [R`x=29`,'Add 4.'],
+ [R`25^{-\frac12}=\frac{1}{\sqrt{25}}=\frac15\ \checkmark`,'Check in the original equation.','ck']],res:R`x=29`},
+{tag:'Even numerator: ±',eq:R`(2x-1)^{\frac23}=25`,ans:[63,-62],ext:[],steps:[
+ [R`\left[(2x-1)^{\frac23}\right]^{\frac32}=25^{\frac32}`,R`Raise both sides to the reciprocal power, \(\frac32\).`],
+ [R`2x-1=\pm125`,R`\(25^{\frac32}=\left(\sqrt{25}\right)^3=125\). The original numerator 2 is even, so the base could be \(125\) or \(-125\).`],
+ [R`2x-1=125\ \text{ or }\ 2x-1=-125`,'Split into two equations.'],
+ [R`2x=126\ \text{ or }\ 2x=-124`,'Add 1.'],
+ [R`x=63\ \text{ or }\ x=-62`,'Divide by 2.'],
+ [R`125^{\frac23}=25\ \checkmark\qquad (-125)^{\frac23}=(-5)^2=25\ \checkmark`,'Check both. Both work.','ck']],res:R`x=63\ \text{or}\ x=-62`},
+{tag:'Even numerator: ±',eq:R`(x+3)^{\frac43}=16`,ans:[5,-11],ext:[],steps:[
+ [R`\left[(x+3)^{\frac43}\right]^{\frac34}=16^{\frac34}`,R`Raise both sides to the reciprocal power, \(\frac34\).`],
+ [R`x+3=\pm8`,R`\(16^{\frac34}=\left(\sqrt[4]{16}\right)^3=2^3=8\). The numerator 4 is even, so use \(\pm\).`],
+ [R`x+3=8\ \text{ or }\ x+3=-8`,'Split into two equations.'],
+ [R`x=5\ \text{ or }\ x=-11`,'Subtract 3.'],
+ [R`8^{\frac43}=2^4=16\ \checkmark\qquad (-8)^{\frac43}=(-2)^4=16\ \checkmark`,'Check both. Both work.','ck']],res:R`x=5\ \text{or}\ x=-11`}
+];
+const P=[
+{eq:R`\sqrt{3x+1}=7`,ans:[16],ext:[],hint:'The radical is already alone. Square both sides.',sol:[R`3x+1=49`,R`3x=48`,R`x=16\quad\text{Check: }\sqrt{49}=7\ \checkmark`]},
+{eq:R`\sqrt{x+3}-2=3`,ans:[22],ext:[],hint:'Add 2 first to isolate the radical.',sol:[R`\sqrt{x+3}=5`,R`x+3=25`,R`x=22\quad\text{Check: }\sqrt{25}-2=3\ \checkmark`]},
+{eq:R`(x+1)^{\frac12}=6`,ans:[35],ext:[],hint:'An exponent of ½ means square root. Square both sides.',sol:[R`x+1=36`,R`x=35\quad\text{Check: }36^{\frac12}=6\ \checkmark`]},
+{eq:R`\sqrt{2x+5}+4=1`,ans:[],ext:[2],hint:'Isolate the radical first. What does it equal?',sol:[R`\sqrt{2x+5}=-3`,R`\text{A square root can't be negative.}`,R`\text{Squaring gives }x=2\text{, but }\sqrt9+4=7\ne1.`,R`\text{No solution}`]},
+{eq:R`\sqrt[3]{x-5}=-3`,ans:[-22],ext:[],hint:'Cube both sides. A cube root can be negative.',sol:[R`x-5=-27`,R`x=-22\quad\text{Check: }\sqrt[3]{-27}=-3\ \checkmark`]},
+{eq:R`(3x)^{\frac13}-2=1`,ans:[9],ext:[],hint:'Add 2, then raise both sides to the 3rd power.',sol:[R`(3x)^{\frac13}=3`,R`3x=27`,R`x=9\quad\text{Check: }27^{\frac13}-2=1\ \checkmark`]},
+{eq:R`\sqrt{x+7}=x+1`,ans:[2],ext:[-3],hint:'Square both sides, then solve the quadratic. Check both answers!',sol:[R`x+7=x^2+2x+1`,R`x^2+x-6=0`,R`(x+3)(x-2)=0`,R`x=-3\text{ or }x=2`,R`x=-3:\ \sqrt4=2\ne-2\ \text{(extraneous)}`,R`x=2:\ \sqrt9=3=2+1\ \checkmark`]},
+{eq:R`(x-1)^{\frac32}=27`,ans:[10],ext:[],hint:'Raise both sides to the reciprocal power, 2/3.',sol:[R`x-1=27^{\frac23}=\left(\sqrt[3]{27}\right)^2=9`,R`x=10\quad\text{Check: }9^{\frac32}=27\ \checkmark`]},
+{eq:R`\sqrt{x+5}-\sqrt{x}=1`,ans:[4],ext:[],hint:'Isolate the more complicated radical, then square. You will need to square twice.',sol:[R`\sqrt{x+5}=\sqrt{x}+1`,R`x+5=x+2\sqrt{x}+1`,R`4=2\sqrt{x}\ \Rightarrow\ \sqrt x=2`,R`x=4\quad\text{Check: }3-2=1\ \checkmark`]},
+{eq:R`(x+2)^{\frac23}=4`,ans:[6,-10],ext:[],hint:'Raise to the 3/2 power. The numerator 2 is even, so use ±.',sol:[R`x+2=\pm4^{\frac32}=\pm8`,R`x=6\ \text{ or }\ x=-10`,R`8^{\frac23}=4\ \checkmark\quad(-8)^{\frac23}=4\ \checkmark`]},
+{eq:R`(2x+1)^{-\frac12}=\frac13`,ans:[4],ext:[],hint:'The reciprocal of −½ is −2. What is (1/3) to the −2?',sol:[R`2x+1=\left(\tfrac13\right)^{-2}=9`,R`2x=8`,R`x=4\quad\text{Check: }9^{-\frac12}=\tfrac13\ \checkmark`]},
+{eq:R`2(x-3)^{\frac43}=32`,ans:[11,-5],ext:[],hint:'Divide by 2 first. Then raise to the 3/4 power and remember ±.',sol:[R`(x-3)^{\frac43}=16`,R`x-3=\pm16^{\frac34}=\pm8`,R`x=11\ \text{ or }\ x=-5`,R`2\cdot8^{\frac43}=32\ \checkmark\quad 2(-8)^{\frac43}=32\ \checkmark`]}
+];
+const KEY={};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function tryForm(id,ph){return `<form class="try" data-k="${id}"><label for="in-${id}">Your answer</label><div class="row"><input id="in-${id}" autocomplete="off" placeholder="${ph}"><button class="btn pri">Check</button></div><p class="fb" aria-live="polite"></p></form>`}
+
+function exHTML(e,i,p){const id=p+i;KEY[id]=e;
+ return `<article class="ex" id="ex-${id}" data-p="${p}" ${i?'hidden':''}>
+ <div class="exl"><p class="tag">Example ${i+1}: ${e.tag}</p><div class="prob">\\(\\displaystyle ${e.eq}\\)</div>
+ ${tryForm(id,'e.g. 14, 5, -11, or no solution')}
+ <div class="ctl"><button class="btn pri next">Show next step</button><button class="btn all">Show all</button><button class="btn rst">Reset</button><button class="btn board">Work it on the board</button></div></div>
+ <div class="exr"><p class="count">Steps</p><p class="empty">Try it on your own first. Then reveal the steps one at a time.</p>
+ <ol class="steps">${e.steps.map(s=>`<li ${s[2]?`class="${s[2]}"`:''} hidden><div class="m">\\(\\displaystyle ${s[0]}\\)</div><p>${s[1]}</p></li>`).join('')}</ol>
+ <div class="res" hidden>Answer: \\(${e.res}\\)${e.note?`<span>${e.note}</span>`:''}</div></div></article>`}
+
+function build(list,p,pills,box){
+ $(pills).innerHTML=list.map((e,i)=>`<button data-p="${p}" data-i="${i}" aria-pressed="${!i}">${i+1}<small>${e.tag}</small></button>`).join('');
+ $(box).innerHTML=list.map((e,i)=>exHTML(e,i,p)).join('');
+ list.forEach((e,i)=>updCount($('#ex-'+p+i)));
+}
+build(K,'k','#kPills','#kEx');build(L,'l','#lPills','#lEx');
+
+$('#pGrid').innerHTML=P.map((e,i)=>{const id='p'+i;KEY[id]=e;return `<article class="pc" id="pc-${id}">
+ <div class="ph"><span class="n">${i+1}</span><div class="prob">\\(\\displaystyle ${e.eq}\\)</div></div>
+ ${tryForm(id,'Your answer')}
+ <div class="ctl"><button class="btn hint">Hint</button><button class="btn sol">Solution</button><button class="btn board">Board</button></div>
+ <p class="hintx" hidden>${esc(e.hint)}</p><div class="solx" hidden>${e.sol.map(s=>`<div>\\(${s}\\)</div>`).join('')}</div></article>`}).join('');
+
+function updCount(ex){const li=[...ex.querySelectorAll('.steps li')];const n=li.filter(l=>!l.hidden).length;
+ ex.querySelector('.count').textContent=n?`Step ${n} of ${li.length}`:`${li.length} steps`;
+ ex.querySelector('.empty').hidden=n>0;ex.querySelector('.res').hidden=n<li.length;
+ const nx=ex.querySelector('.next');nx.disabled=n===li.length;nx.textContent=n===li.length?'All steps shown':'Show next step';}
+
+const tol=(a,b)=>Math.abs(a-b)<1e-6;
+function parseAns(s){s=s.toLowerCase().replace(/[−–]/g,'-').replace(/\+\s*\/?\s*-/g,'±');
+ if(/no\s*sol|none|∅|no real|empty/.test(s))return[];
+ s=s.replace(/±\s*(\d*\.?\d+(?:\s*\/\s*\d*\.?\d+)?)/g,'$1, -$1');
+ const m=s.match(/-?\d*\.?\d+(?:\s*\/\s*-?\d*\.?\d+)?/g);if(!m)return null;
+ return m.map(t=>{const [a,b]=t.split('/');return b!==undefined?+a/+b:+a}).filter(v=>isFinite(v));}
+function grade(str,e){const g=parseAns(str);
+ if(g===null)return['Type a number like 14, a fraction like 7/2, two answers like 5, -11, or "no solution".','warn'];
+ const has=v=>g.some(x=>tol(x,v));
+ const bad=e.ext.filter(has);
+ if(bad.length)return[`Check x = ${bad[0]} in the original equation. It doesn't work, so it's extraneous.`,'bad'];
+ if(!e.ans.length)return g.length?['Check your answer in the original equation. Does it really work?','bad']:['Correct! There is no solution.','ok'];
+ if(!g.length)return['There is a solution. Try isolating the radical and solving.','bad'];
+ if(g.some(x=>!e.ans.some(a=>tol(a,x))))return['Not quite. Reveal the next step for a hint.','bad'];
+ if(e.ans.some(a=>!has(a)))return['Right so far, but there is another solution. Think ±.','warn'];
+ return[e.ans.length>1?'Correct! Both solutions check.':'Correct!','ok'];}
+
+const solved=new Set();
+function score(){const n=solved.size;$('#scoreTxt').textContent=`${n} of ${P.length} solved`;$('#scoreBar').style.width=(n/P.length*100)+'%';}
+
+document.addEventListener('submit',ev=>{const f=ev.target.closest('form.try');if(!f)return;ev.preventDefault();
+ const k=f.dataset.k,inp=f.querySelector('input'),fb=f.querySelector('.fb');
+ if(!inp.value.trim()){fb.className='fb warn';fb.textContent='Type an answer first.';return}
+ const [msg,cls]=grade(inp.value,KEY[k]);fb.className='fb '+cls;fb.textContent=msg;
+ if(cls==='ok'){if(k[0]==='p'){solved.add(k);$('#pc-'+k).classList.add('solved');score()}
+  else{const pi=document.querySelector(`.pills button[data-p="${k[0]}"][data-i="${k.slice(1)}"]`);pi&&pi.classList.add('done')}}});
+
+document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
+ if(b.matches('.pills button')){const p=b.dataset.p,i=b.dataset.i;
+  b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.querySelectorAll(`.ex[data-p="${p}"]`).forEach(x=>x.hidden=x.id!=='ex-'+p+i);return}
+ const ex=b.closest('.ex');
+ if(ex){const li=[...ex.querySelectorAll('.steps li')];
+  if(b.matches('.next')){const h=li.find(l=>l.hidden);if(h)h.hidden=false;updCount(ex)}
+  else if(b.matches('.all')){li.forEach(l=>l.hidden=false);updCount(ex)}
+  else if(b.matches('.rst')){li.forEach(l=>l.hidden=true);const f=ex.querySelector('form');f.querySelector('input').value='';const fb=f.querySelector('.fb');fb.textContent='';fb.className='fb';updCount(ex)}
+  else if(b.matches('.board'))openWB(ex.querySelector('.prob'));
+  return}
+ const pc=b.closest('.pc');
+ if(pc){if(b.matches('.hint')){const h=pc.querySelector('.hintx');h.hidden=!h.hidden}
+  else if(b.matches('.sol')){const s=pc.querySelector('.solx');s.hidden=!s.hidden;b.textContent=s.hidden?'Solution':'Hide solution'}
+  else if(b.matches('.board'))openWB(pc.querySelector('.prob'))}});
+
+/* ---------- whiteboard ---------- */
+const wb=$('#wb'),cv=$('#wbCv'),ctx=cv.getContext('2d'),area=$('#wbArea');
+const COLORS=['#1a1d33','#2343c4','#d6332a','#14804f','#e07b00'];
+const SIZES=[3,6,12];
+let strokes=[],undo=[],cur=null,color=COLORS[0],size=SIZES[1],erasing=false;
+$('#wbColors').innerHTML=COLORS.map((c,i)=>`<button class="sw" style="background:${c}" data-c="${c}" aria-label="Pen color ${i+1}" aria-pressed="${!i}"></button>`).join('');
+$('#wbSizes').innerHTML=SIZES.map((s,i)=>`<button class="wb-b" data-s="${s}" aria-label="Pen size ${i+1}" aria-pressed="${i===1}"><span class="dot" style="width:${s+4}px;height:${s+4}px"></span></button>`).join('');
+$('#wbBgs').innerHTML=[['white','Plain'],['grid','Grid'],['clear','See-through']].map(([k,t],i)=>`<button class="wb-b" data-bg="${k}" aria-pressed="${!i}">${t}</button>`).join('');
+function setPressed(box,btn){box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===btn))}
+$('#wbColors').onclick=e=>{const b=e.target.closest('button');if(!b)return;color=b.dataset.c;erasing=false;$('#wbErase').setAttribute('aria-pressed','false');setPressed($('#wbColors'),b)};
+$('#wbSizes').onclick=e=>{const b=e.target.closest('button');if(!b)return;size=+b.dataset.s;setPressed($('#wbSizes'),b)};
+$('#wbBgs').onclick=e=>{const b=e.target.closest('button');if(!b)return;wb.className=b.dataset.bg==='white'?'':b.dataset.bg;setPressed($('#wbBgs'),b)};
+$('#wbErase').onclick=()=>{erasing=!erasing;$('#wbErase').setAttribute('aria-pressed',erasing)};
+$('#wbUndo').onclick=()=>{if(undo.length){strokes=undo.pop();redraw()}};
+$('#wbClear').onclick=()=>{if(!strokes.length)return;undo.push(strokes);strokes=[];redraw()};
+function sizeCv(){const d=devicePixelRatio||1,r=area.getBoundingClientRect();cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);ctx.setTransform(d,0,0,d,0,0);redraw()}
+function seg(s,a,b){ctx.globalCompositeOperation=s.er?'destination-out':'source-over';ctx.strokeStyle=s.c;ctx.lineWidth=s.er?s.w*4:s.w;ctx.lineCap=ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke()}
+function drawStroke(s){const p=s.p;ctx.globalCompositeOperation=s.er?'destination-out':'source-over';ctx.strokeStyle=s.c;ctx.fillStyle=s.c;ctx.lineWidth=s.er?s.w*4:s.w;ctx.lineCap=ctx.lineJoin='round';
+ if(p.length===1){ctx.beginPath();ctx.arc(p[0][0],p[0][1],ctx.lineWidth/2,0,7);ctx.fill();return}
+ ctx.beginPath();ctx.moveTo(p[0][0],p[0][1]);for(let i=1;i<p.length-1;i++){const mx=(p[i][0]+p[i+1][0])/2,my=(p[i][1]+p[i+1][1])/2;ctx.quadraticCurveTo(p[i][0],p[i][1],mx,my)}const l=p[p.length-1];ctx.lineTo(l[0],l[1]);ctx.stroke()}
+function redraw(){ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);ctx.restore();strokes.forEach(drawStroke);ctx.globalCompositeOperation='source-over'}
+const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+cv.addEventListener('pointerdown',e=>{if(e.button>0&&e.pointerType==='mouse')return;cv.setPointerCapture(e.pointerId);cur={c:color,w:size,er:erasing||e.button===5,p:[pos(e)]};drawStroke(cur)});
+cv.addEventListener('pointermove',e=>{if(!cur)return;const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];for(const ce of (evs.length?evs:[e])){const pt=pos(ce),last=cur.p[cur.p.length-1];if(Math.hypot(pt[0]-last[0],pt[1]-last[1])<1)continue;seg(cur,last,pt);cur.p.push(pt)}});
+const endStroke=()=>{if(!cur)return;undo.push(strokes);strokes=strokes.concat([cur]);cur=null;if(undo.length>80)undo.shift();redraw()};
+cv.addEventListener('pointerup',endStroke);cv.addEventListener('pointercancel',endStroke);
+const wbRO=new ResizeObserver(()=>{if(!wb.hidden)sizeCv()});wbRO.observe(area);
+function openWB(probEl){const pr=$('#wbProb');if(probEl){pr.innerHTML=probEl.innerHTML;pr.hidden=false}else pr.hidden=true;
+ wb.hidden=false;$('#wbBtn').setAttribute('aria-pressed','true');document.body.style.overflow='hidden';requestAnimationFrame(sizeCv)}
+function closeWB(){wb.hidden=true;$('#wbBtn').setAttribute('aria-pressed','false');document.body.style.overflow=''}
+$('#wbBtn').onclick=()=>wb.hidden?openWB(null):closeWB();
+$('#wbClose').onclick=closeWB;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!wb.hidden)closeWB()});
+
+/* ---------- calculator ---------- */
+const calc=$('#calc'),cIn=$('#cIn'),cOut=$('#cOut');let ANS=0,fresh=false;
+const KEYS=[['(','fn'],[')','fn'],['√','fn'],['∛','fn'],['^','fn'],['7'],['8'],['9'],['÷','op'],['⌫','fn'],['4'],['5'],['6'],['×','op'],['AC','clr'],['1'],['2'],['3'],['−','op'],['x²','fn'],['0'],['.'],['ans','fn'],['+','op'],['=','eq']];
+$('#cKeys').innerHTML=KEYS.map(([k,c])=>`<button class="${c||''}" data-k="${k}">${k}</button>`).join('');
+function frac(x,maxD){for(let d=1;d<=maxD;d++){const n=Math.round(x*d);if(Math.abs(n/d-x)<1e-9*Math.max(1,Math.abs(x)))return[n,d]}return null}
+function rpow(b,e){if(b>=0||Number.isInteger(e))return b**e;const f=frac(e,99);if(f&&f[1]%2){const r=Math.abs(b)**e;return f[0]%2?-r:r}return NaN}
+function evaluate(src){const s=src.replace(/\s+/g,'').replace(/×|\*/g,'*').replace(/÷/g,'/').replace(/[−–]/g,'-').replace(/sqrt/g,'√').replace(/cbrt/g,'∛');let i=0;
+ const pk=()=>s[i];
+ function expr(){let v=term();while(pk()==='+'||pk()==='-'){const o=s[i++],r=term();v=o==='+'?v+r:v-r}return v}
+ function term(){let v=unary();for(;;){const c=pk();if(c==='*'||c==='/'){i++;const r=unary();v=c==='*'?v*r:v/r}else if(c&&/[\d.(√∛a]/.test(c))v*=power();else break}return v}
+ function unary(){if(pk()==='-'){i++;return -unary()}if(pk()==='+'){i++;return unary()}return power()}
+ function power(){const b=atom();if(pk()==='^'){i++;return rpow(b,unary())}return b}
+ function atom(){const c=pk();
+  if(c==='('){i++;const v=expr();if(pk()===')')i++;return v}
+  if(c==='√'){i++;const v=power();return v<0?NaN:Math.sqrt(v)}
+  if(c==='∛'){i++;return Math.cbrt(power())}
+  if(s.startsWith('ans',i)){i+=3;return ANS}
+  const m=/^\d*\.?\d+(?:e[+-]?\d+)?/.exec(s.slice(i));if(!m)throw 0;i+=m[0].length;return +m[0]}
+ const v=expr();if(i<s.length)throw 0;return v}
+function show(v){if(!isFinite(v)){cOut.textContent=isNaN(v)?'Not a real number':'Undefined';return false}
+ const r=+v.toPrecision(12);let t=String(r);const f=Number.isInteger(r)?null:frac(r,1000);
+ cOut.innerHTML=esc(t)+(f?`<small>= ${f[0]}/${f[1]}</small>`:'');return r}
+function run(){const src=cIn.value.trim();if(!src)return;try{const v=evaluate(src);const r=show(v);$('#cPrev').textContent=src+' =';if(r!==false){ANS=r;cIn.value=''}fresh=true}catch(_){cOut.textContent='Check the expression'}}
+function ins(t){if(fresh){if(/^[+\-−×÷^]/.test(t)){cIn.value='ans'}else cIn.value='';fresh=false}
+ const a=cIn.selectionStart??cIn.value.length,b=cIn.selectionEnd??a;cIn.value=cIn.value.slice(0,a)+t+cIn.value.slice(b);const p=a+t.length;try{cIn.setSelectionRange(p,p)}catch(_){}}
+$('#cKeys').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;
+ if(k==='=')return run();
+ if(k==='AC'){cIn.value='';cOut.textContent='';$('#cPrev').textContent='';cIn.placeholder='';fresh=false;return}
+ if(k==='⌫'){fresh=false;const a=cIn.selectionStart??cIn.value.length,bb=cIn.selectionEnd??a;if(a!==bb){cIn.value=cIn.value.slice(0,a)+cIn.value.slice(bb);cIn.setSelectionRange(a,a)}else if(a>0){cIn.value=cIn.value.slice(0,a-1)+cIn.value.slice(a);cIn.setSelectionRange(a-1,a-1)}return}
+ ins({'√':'√(','∛':'∛(','^':'^(','x²':'^2'}[k]||k)};
+cIn.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();run()}else if(e.key==='Escape'){closeCalc()}else if(fresh&&e.key.length===1){if(/[+\-*/^]/.test(e.key)){cIn.value='ans'}fresh=false}});
+function openCalc(){calc.hidden=false;$('#calcBtn').setAttribute('aria-pressed','true');if(matchMedia('(pointer:fine)').matches)cIn.focus()}
+function closeCalc(){calc.hidden=true;$('#calcBtn').setAttribute('aria-pressed','false')}
+$('#calcBtn').onclick=()=>calc.hidden?openCalc():closeCalc();
+$('#cClose').onclick=closeCalc;
+let drag=null;
+$('#cHead').addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;const r=calc.getBoundingClientRect();drag={dx:e.clientX-r.left,dy:e.clientY-r.top};$('#cHead').setPointerCapture(e.pointerId)});
+$('#cHead').addEventListener('pointermove',e=>{if(!drag)return;const w=calc.offsetWidth,h=calc.offsetHeight;
+ const x=Math.min(Math.max(4,e.clientX-drag.dx),innerWidth-w-4),y=Math.min(Math.max(4,e.clientY-drag.dy),innerHeight-h-4);
+ Object.assign(calc.style,{left:x+'px',top:y+'px',right:'auto',bottom:'auto'})});
+$('#cHead').addEventListener('pointerup',()=>drag=null);
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js" async></script>
+</body>
+</html>
